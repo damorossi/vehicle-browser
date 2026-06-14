@@ -1,1 +1,6 @@
 <p>brands works!</p>
+<ul>
+  <li *ngFor="let brand of brands$ | async; trackBy: trackByBrandId">
+    {{ brand.Make_Name }}
+  </li>
+</ul>

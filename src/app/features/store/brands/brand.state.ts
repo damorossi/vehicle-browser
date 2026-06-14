@@ -7,3 +7,11 @@ export interface BrandState {
   loaded: boolean;
   error: string | null;
 }
+
+export const initialBrandState: BrandState = {
+  brands: [],
+  searchTerm: '',
+  loading: false,
+  loaded: false,
+  error: null,
+};

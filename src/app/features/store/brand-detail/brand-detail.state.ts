@@ -13,3 +13,7 @@ export interface BrandDetailState {
     }
   >;
 }
+
+export const initialBrandDetailState: BrandDetailState = {
+  entities: {},
+};

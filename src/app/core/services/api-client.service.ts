@@ -7,9 +7,8 @@ import { Model } from "../models/model.model";
 
 const BASE = 'https://vpic.nhtsa.dot.gov/api/';
 
-
 @Injectable({providedIn: 'root'})
-export class vehiclesService {
+export class VehiclesService {
   private _http = inject(HttpClient);
 
   getAllBrands = () : Observable<Brand[]>=> {
