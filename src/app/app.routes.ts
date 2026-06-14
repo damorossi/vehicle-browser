@@ -7,7 +7,7 @@ export const routes: Routes = [
   },
   {
     path: 'brand/:id',
-    loadComponent: () => import('./features/brand-detail/brand-detail.component').then((m) => m.BrandDetailComponent),
+    loadComponent: () => import('./features/brand-detail/brand-detail.container').then((m) => m.BrandDetailContainer),
   },
   { path: '**', redirectTo: '' },
 ];

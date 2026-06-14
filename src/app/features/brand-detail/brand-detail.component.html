@@ -1,1 +1,15 @@
-<p>brand-detail works!</p>
+<button (click)="goBack()">← Go back</button>
+<div class="content">
+  <div class="item">
+    Models:
+    <div *ngFor="let item of brandDetail?.models">
+      {{ item.Make_Name }}
+    </div>
+  </div>
+  <div class="item">
+    Models:
+    <div *ngFor="let item of brandDetail?.vehiclesTypes">
+      {{ item.VehicleTypeName }}
+    </div>
+  </div>
+</div>

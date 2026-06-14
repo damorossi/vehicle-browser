@@ -1,6 +1,12 @@
 <p>brands works!</p>
-<ul>
-  <li *ngFor="let brand of brands$ | async; trackBy: trackByBrandId">
+@if (loading) {
+  loading
+}
+<cdk-virtual-scroll-viewport itemSize="48" class="brands-viewport">
+  <mat-list-item
+    *cdkVirtualFor="let brand of brands$ | async; trackBy: trackByBrandId"
+    (click)="navigateToDetail(brand)"
+  >
     {{ brand.Make_Name }}
-  </li>
-</ul>
+  </mat-list-item>
+</cdk-virtual-scroll-viewport>

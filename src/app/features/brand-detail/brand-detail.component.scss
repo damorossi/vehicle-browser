@@ -1,0 +1,11 @@
+.content {
+  display: flex;
+  flex-direction: row;
+  gap: 24px;
+
+  .item {
+    border: solid 1px;
+    display: flex;
+    flex-direction: column;
+  }
+}

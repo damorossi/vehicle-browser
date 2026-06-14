@@ -18,7 +18,7 @@ export class VehiclesService {
   }
 
   getVehicleTypesForBrand = (brandId: number): Observable<VehicleType[]> => {
-    return this._http.get<{ Results: VehicleType[]}>(`${BASE}vehicles/GetVehicleTypesForMakeId?format=json`)
+    return this._http.get<{ Results: VehicleType[]}>(`${BASE}vehicles/GetVehicleTypesForMakeId/${brandId}?format=json`)
     .pipe(map((response) => response.Results));
   }
 
