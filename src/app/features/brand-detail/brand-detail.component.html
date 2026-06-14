@@ -1,15 +1,5 @@
 <button (click)="goBack()">← Go back</button>
 <div class="content">
-  <div class="item">
-    Models:
-    <div *ngFor="let item of brandDetail?.models">
-      {{ item.Make_Name }}
-    </div>
-  </div>
-  <div class="item">
-    Models:
-    <div *ngFor="let item of brandDetail?.vehiclesTypes">
-      {{ item.VehicleTypeName }}
-    </div>
-  </div>
+  <app-vehicle-types-list [vehicleTypes]="brandDetail?.vehiclesTypes ?? []" />
+  <app-models-list [models]="brandDetail?.models ?? []" />
 </div>

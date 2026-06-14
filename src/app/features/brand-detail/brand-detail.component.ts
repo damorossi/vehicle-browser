@@ -2,13 +2,15 @@ import { ChangeDetectionStrategy, Component, inject, Input, OnInit } from '@angu
 import { Location, NgFor } from '@angular/common';
 import { BrandDetailState } from '../store/brand-detail/brand-detail.state';
 import { ActivatedRoute } from '@angular/router';
+import { VehicleTypesListComponent } from './components/vehicle-types-list/vehicle-types-list.component';
+import { ModelsListComponent } from './components/models-list/models-list.component';
 
 export type BrandDetailEntry = BrandDetailState['entities'][number] | null;
 
 @Component({
   selector: 'app-brand-detail',
   standalone: true,
-  imports: [NgFor],
+  imports: [NgFor, VehicleTypesListComponent, ModelsListComponent ],
   templateUrl: './brand-detail.component.html',
   styleUrl: './brand-detail.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

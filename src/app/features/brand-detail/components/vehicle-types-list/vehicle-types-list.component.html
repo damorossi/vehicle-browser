@@ -1,1 +1,6 @@
-<p>vehicle-types-list works!</p>
+<div class="item">
+  Vehicle Types:
+  <div *ngFor="let item of vehicleTypes">
+    {{ item.VehicleTypeName }}
+  </div>
+</div>
