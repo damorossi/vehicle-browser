@@ -6,20 +6,23 @@ import { initialBrandDetailState } from './brand-detail.state';
 export const brandDetailReducer = createReducer(
   initialBrandDetailState,
 
-  on(actions.loadBrandDetail, (state, { brandId }) => ({
-    ...state,
-    entities: {
-      ...state.entities,
-      [brandId]: {
-        ...state.entities[brandId],
-        vehiclesTypes: state.entities[brandId]?.vehiclesTypes ?? [],
-        models: state.entities[brandId]?.models ?? [],
-        loading: true,
-        loaded: false,
-        error: null,
+  on(actions.loadBrandDetail, (state, { brandId }) => {
+    if (state.entities[brandId]?.loaded) return state;
+    return {
+      ...state,
+      entities: {
+        ...state.entities,
+        [brandId]: {
+          ...state.entities[brandId],
+          vehiclesTypes: state.entities[brandId]?.vehiclesTypes ?? [],
+          models: state.entities[brandId]?.models ?? [],
+          loading: true,
+          loaded: false,
+          error: null,
+        },
       },
-    },
-  })),
+    };
+  }),
   on(actions.loadBrandDetailSuccess, (state, { brandId, vehicleTypes, models }) => ({
     ...state,
     entities: {

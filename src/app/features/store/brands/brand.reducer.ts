@@ -6,12 +6,15 @@ import { initialBrandState } from './brand.state';
 export const brandReducer = createReducer(
   initialBrandState,
 
-  on(actions.loadBrands, (state) => ({
-    ...state,
-    loading: true,
-    loaded: false,
-    error: null,
-  })),
+  on(actions.loadBrands, (state) => {
+    if (state.loaded) return state;
+    return {
+      ...state,
+      loading: true,
+      loaded: false,
+      error: null,
+    };
+  }),
 
   on(actions.loadBrandsSuccess, (state, { brands }) => ({
     ...state,
