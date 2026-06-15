@@ -6,6 +6,6 @@ export class FilterPipe implements PipeTransform {
   transform(items: any[], searchTerm: string, key: string): any[] {
     if (!searchTerm || !items) return items;
     const term = searchTerm.toLowerCase();
-    return items.filter(item => item.Make_name?.toLowerCase().includes(term));
+    return items.filter(item => item[key]?.toLowerCase().includes(term));
   }
 }

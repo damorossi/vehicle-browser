@@ -30,8 +30,4 @@ export const brandReducer = createReducer(
     error,
   })),
 
-  on(actions.searchItem, (state, { searchTerm }) => ({
-    ...state,
-    searchTerm,
-  })),
 );

@@ -5,7 +5,7 @@ import { Store } from '@ngrx/store';
 import { BrandsComponent } from './brands.component';
 import { Observable } from 'rxjs';
 import { Brand } from '../../core/models/brand.model';
-import { selectBrandsError, selectBrandsLoading, selectFilteredBrands } from '../store/brands/brand.selectors';
+import { selectAllBrands, selectBrandsError, selectBrandsLoading } from '../store/brands/brand.selectors';
 import { loadBrands } from '../store/brands/brand.actions';
 
 @Component({
@@ -22,7 +22,7 @@ import { loadBrands } from '../store/brands/brand.actions';
 export class BrandsContainer implements OnInit {
   private store = inject(Store);
 
-  brands$: Observable<Brand[]> = this.store.select(selectFilteredBrands);
+  brands$: Observable<Brand[]> = this.store.select(selectAllBrands);
   loading$: Observable<boolean> = this.store.select(selectBrandsLoading);
   error$: Observable<string | null> = this.store.select(selectBrandsError);
 
