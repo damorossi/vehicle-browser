@@ -1,0 +1,1 @@
+import{Eb as e,Fb as s,rb as o,sb as t}from"./chunk-ADUK25FV.js";var a=s("brands"),n=e(a,r=>r.brands),c=e(a,r=>r.loaded),l=e(a,r=>r.loading),B=e(a,r=>r.error);var x=o("[Brand] loadBrands"),u=o("[Brand] loadBrands Success",t()),S=o("[Brand] loadBrands Failure",t());export{n as a,c as b,l as c,B as d,x as e,u as f,S as g};
