@@ -1,12 +1,18 @@
-<p>brands works!</p>
-@if (loading) {
-  loading
-}
-<cdk-virtual-scroll-viewport itemSize="48" class="brands-viewport">
-  <mat-list-item
-    *cdkVirtualFor="let brand of brands$ | async; trackBy: trackByBrandId"
-    (click)="navigateToDetail(brand)"
-  >
-    {{ brand.Make_Name }}
-  </mat-list-item>
-</cdk-virtual-scroll-viewport>
+<section class="brands">
+  <div class="brands__search">
+    <app-brand-search-bar (search)="searchTerm = $event" />
+  </div>
+  <div class="brands__list">
+    @if (loading) {
+      loading
+    }
+    <cdk-virtual-scroll-viewport itemSize="48" class="brands__viewport">
+      <mat-list-item
+        *cdkVirtualFor="let brand of (brands$ | async) ?? [] | filter: searchTerm : 'Make_Name'; trackBy: trackByBrandId"
+        (click)="navigateToDetail(brand)"
+      >
+        {{ brand.Make_Name }}
+      </mat-list-item>
+    </cdk-virtual-scroll-viewport>
+  </div>
+</section>

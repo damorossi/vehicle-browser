@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, EventEmitter, Output } from '@angular/core';
 
 @Component({
   selector: 'app-brand-search-bar',
@@ -8,5 +8,10 @@ import { Component } from '@angular/core';
   styleUrl: './brand-search-bar.component.scss'
 })
 export class BrandSearchBarComponent {
+  @Output() search = new EventEmitter<string>();
 
+
+  handleChange = (value: string) => {
+    this.search.emit(value);
+  }
 }

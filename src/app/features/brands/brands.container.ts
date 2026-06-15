@@ -13,6 +13,11 @@ import { loadBrands } from '../store/brands/brand.actions';
   standalone: true,
   imports: [BrandsComponent, AsyncPipe],
   template: `<app-brands [brands$]="brands$" [loading]="(loading$ | async) ?? false" [error]="(error$ | async) ?? null" />`,
+  styles: [`
+    :host {
+      min-width: 100%;
+    }
+  `],
 })
 export class BrandsContainer implements OnInit {
   private store = inject(Store);

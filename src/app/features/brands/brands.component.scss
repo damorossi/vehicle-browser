@@ -1,3 +1,19 @@
-.brands-viewport {
-  height: 400px;
+.brands {
+  align-items: center;
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  gap: 1rem;
+
+  &__list {
+    width: 80%;
+  }
+
+  &__viewport {
+    height: 450px;
+
+    mat-list-item {
+      height: 48px;
+    }
+  }
 }

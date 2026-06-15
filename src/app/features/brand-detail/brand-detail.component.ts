@@ -10,7 +10,7 @@ export type BrandDetailEntry = BrandDetailState['entities'][number] | null;
 @Component({
   selector: 'app-brand-detail',
   standalone: true,
-  imports: [NgFor, VehicleTypesListComponent, ModelsListComponent ],
+  imports: [VehicleTypesListComponent, ModelsListComponent],
   templateUrl: './brand-detail.component.html',
   styleUrl: './brand-detail.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -22,8 +22,6 @@ export class BrandDetailComponent implements OnInit {
   @Input() brandDetail: BrandDetailEntry = null;
   @Input() loading: boolean | null = false;
   brandId = Number(this.route.snapshot.paramMap.get('id'));
-
-
 
   ngOnInit(): void {
     console.log('item', this.brandDetail)
