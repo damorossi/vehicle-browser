@@ -1,4 +1,4 @@
-<button (click)="goBack()">← Go back</button>
+<a mat-flat-button color="primary" routerLink="/">← Go back</a>
 <div class="content">
   <app-vehicle-types-list [vehicleTypes]="brandDetail?.vehiclesTypes ?? []" />
   <app-models-list [models]="brandDetail?.models ?? []" />

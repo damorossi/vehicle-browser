@@ -6,13 +6,20 @@
     @if (loading) {
       loading
     }
-    <cdk-virtual-scroll-viewport itemSize="48" class="brands__viewport">
-      <mat-list-item
-        *cdkVirtualFor="let brand of (brands$ | async) ?? [] | filter: searchTerm : 'Make_Name'; trackBy: trackByBrandId"
-        (click)="navigateToDetail(brand)"
-      >
-        {{ brand.Make_Name }}
-      </mat-list-item>
-    </cdk-virtual-scroll-viewport>
+    <mat-list>
+      <cdk-virtual-scroll-viewport itemSize="48" class="brands__viewport">
+        <mat-list-item
+          *cdkVirtualFor="
+            let brand of (brands$ | async) ?? [] | filter: searchTerm : 'Make_Name';
+            trackBy: trackByBrandId
+          "
+          (click)="navigateToDetail(brand)"
+        >
+          <span matListItemLine>
+            {{ brand.Make_Name }}
+          </span>
+        </mat-list-item>
+      </cdk-virtual-scroll-viewport>
+    </mat-list>
   </div>
 </section>

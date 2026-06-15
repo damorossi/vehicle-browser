@@ -16,11 +16,12 @@ import { FilterPipe } from '../../shared/pipes/filter.pipe';
   styleUrl: './brands.component.scss'
 })
 export class BrandsComponent {
-  searchTerm = '';
   private router = inject (Router);
   @Input() brands$: Observable<Brand[]> = new Observable<Brand[]>();
   @Input() loading: boolean = false;
   @Input() error: string | null = null;
+
+  searchTerm: string = '';
 
   trackByBrandId(_index: number, brand: Brand): number {
     return brand.Make_ID;

@@ -1,9 +1,9 @@
 import { Component, EventEmitter, Output } from '@angular/core';
-
+import { MatInputModule } from '@angular/material/input';
 @Component({
   selector: 'app-brand-search-bar',
   standalone: true,
-  imports: [],
+  imports: [MatInputModule],
   templateUrl: './brand-search-bar.component.html',
   styleUrl: './brand-search-bar.component.scss'
 })
